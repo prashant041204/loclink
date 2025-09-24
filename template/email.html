@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init("jckI0po_MIGDyZQcz"); // Replace with your EmailJS user ID
+      })();
+    </script>
+  </head>
+  <body>
+    <h2>Send Email</h2>
+    <form id="contactForm">
+      <input
+        type="text"
+        id="to"
+        name="to"
+        placeholder="Recipient Email"
+        required
+      /><br /><br />
+      <input type="text" id="name" name="name" placeholder="Name" required /><br /><br />
+      <input
+        type="text"
+        id="subject"
+        name="subject"
+        placeholder="Subject"
+        required
+      /><br /><br />
+      <textarea
+        id="body"
+        name="body"
+        placeholder="Write your message..."
+        required
+      ></textarea
+      ><br /><br />
+      <button type="submit">Send Email</button>
+    </form>
+  </body>
+  <script>
+    document
+      .getElementById("contactForm")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        emailjs.sendForm("service_42ffl04", "template_4kkz0th", this).then(
+          function (response) {
+            alert("✅ Email sent successfully!");
+            console.log("SUCCESS!", response.status, response.text);
+          },
+          function (error) {
+            alert("❌ Failed to send email.");
+            console.log("FAILED...", error);
+          }
+        );
+      });
+  </script>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Registration - LOCLINK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* User Type Selection */
+        .user-type-selection {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .user-type-selection h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .user-type-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .user-type-card {
+            border: 3px solid #4CAF50;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .user-type-card:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+        }
+        
+        .user-type-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .user-type-card p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .user-type-card .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        /* Form Styles */
+        .registration-forms {
+            display: none;
+            padding: 40px;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: #4CAF50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Checkbox Groups */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .checkbox-item:hover {
+            border-color: #4CAF50;
+            background: #f8fff8;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        
+        .checkbox-item input[type="checkbox"]:checked + label {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+        
+        .btn-outline:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        /* Profile Display */
+        .profile-display {
+            display: none;
+            padding: 40px;
+        }
+        
+        .profile-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .info-section h4 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-item strong {
+            color: #333;
+        }
+        
+        .services-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .service-tag {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .notification.success {
+            background: #28a745;
+        }
+        
+        .notification.error {
+            background: #dc3545;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .user-type-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Join LOCLINK</h1>
+            <p>Connect with your local community for services</p>
+        </div>
+        
+        <!-- User Type Selection -->
+        <div id="userTypeSelection" class="user-type-selection">
+            <h2>How would you like to use LOCLINK?</h2>
+            <div class="user-type-buttons">
+                <div class="user-type-card" onclick="selectUserType('seeker')">
+                    <div class="icon">🔍</div>
+                    <h3>Service Seeker</h3>
+                    <p>I need to find local service providers for various tasks and services</p>
+                </div>
+                <div class="user-type-card" onclick="selectUserType('provider')">
+                    <div class="icon">🛠️</div>
+                    <h3>Service Provider</h3>
+                    <p>I want to offer my services and skills to people in my area</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Forms -->
+        <div id="registrationForms" class="registration-forms">
+            <!-- Service Seeker Form -->
+            <div id="seekerForm" class="form-section">
+                <div class="form-header">
+                    <h2>Service Seeker Registration</h2>
+                    <p>Tell us about yourself so we can connect you with the right service providers</p>
+                </div>
+                
+                <form onsubmit="handleSeekerRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seekerFirstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="seekerFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seekerLastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="seekerLastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seekerEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="seekerEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seekerPassword">Password <span class="required">*</span></label>
+                        <input type="password" id="seekerPassword" minlength="6" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seekerPhone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="seekerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seekerAge">Age <span class="required">*</span></label>
+                            <input type="number" id="seekerAge" min="18" max="100" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seekerAddress">Full Address <span class="required">*</span></label>
+                        <textarea id="seekerAddress" placeholder="Street, Apartment/House number" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seekerCity">City <span class="required">*</span></label>
+                            <input type="text" id="seekerCity" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seekerState">State <span class="required">*</span></label>
+                            <input type="text" id="seekerState" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seekerPincode">Pincode <span class="required">*</span></label>
+                            <input type="text" id="seekerPincode" pattern="[0-9]{6}" placeholder="123456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seekerGender">Gender</label>
+                            <select id="seekerGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seekerServices">Services you might need (optional):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_plumbing" name="neededServices" value="Plumbing">
+                                <label for="need_plumbing">Plumbing</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_electrical" name="neededServices" value="Electrical">
+                                <label for="need_electrical">Electrical</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_cleaning" name="neededServices" value="Home Cleaning">
+                                <label for="need_cleaning">Home Cleaning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_tutoring" name="neededServices" value="Tutoring">
+                                <label for="need_tutoring">Tutoring</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_moving" name="neededServices" value="Moving Help">
+                                <label for="need_moving">Moving Help</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_gardening" name="neededServices" value="Gardening">
+                                <label for="need_gardening">Gardening</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" onclick="goBackToUserType()" class="btn btn-outline">Back</button>
+                        <button type="submit" class="btn btn-primary">Register as Seeker</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Service Provider Form -->
+            <div id="providerForm" class="form-section">
+                <div class="form-header">
+                    <h2>Service Provider Registration</h2>
+                    <p>Share your expertise and connect with customers who need your services</p>
+                </div>
+                
+                <form onsubmit="handleProviderRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerFirstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="providerFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerLastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="providerLastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="providerEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="providerEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="providerPassword">Password <span class="required">*</span></label>
+                        <input type="password" id="providerPassword" minlength="6" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerPhone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="providerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerAge">Age <span class="required">*</span></label>
+                            <input type="number" id="providerAge" min="18" max="70" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerBusinessName">Business/Service Name <span class="required">*</span></label>
+                            <input type="text" id="providerBusinessName" placeholder="e.g., Smith Plumbing Services" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerExperience">Years of Experience <span class="required">*</span></label>
+                            <input type="number" id="providerExperience" min="0" max="50" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="providerDescription">About Your Services <span class="required">*</span></label>
+                        <textarea id="providerDescription" placeholder="Describe your services, expertise, and what makes you unique..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Services You Provide <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_plumbing" name="services" value="Plumbing">
+                                <label for="service_plumbing">Plumbing</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_electrical" name="services" value="Electrical">
+                                <label for="service_electrical">Electrical</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_cleaning" name="services" value="Home Cleaning">
+                                <label for="service_cleaning">Home Cleaning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_tutoring" name="services" value="Tutoring">
+                                <label for="service_tutoring">Tutoring</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_moving" name="services" value="Moving Help">
+                                <label for="service_moving">Moving Help</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_gardening" name="services" value="Gardening">
+                                <label for="service_gardening">Gardening</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_carpentry" name="services" value="Carpentry">
+                                <label for="service_carpentry">Carpentry</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_painting" name="services" value="Painting">
+                                <label for="service_painting">Painting</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_appliance" name="services" value="Appliance Repair">
+                                <label for="service_appliance">Appliance Repair</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service_pet" name="services" value="Pet Care">
+                                <label for="service_pet">Pet Care</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerRate">Hourly Rate (₹) <span class="required">*</span></label>
+                            <input type="number" id="providerRate" min="100" max="5000" placeholder="500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerAvailability">Availability <span class="required">*</span></label>
+                            <select id="providerAvailability" required>
+                                <option value="">Select Availability</option>
+                                <option value="Full Time">Full Time (40+ hours/week)</option>
+                                <option value="Part Time">Part Time (20-40 hours/week)</option>
+                                <option value="Weekends Only">Weekends Only</option>
+                                <option value="Evenings">Evenings (After 6 PM)</option>
+                                <option value="Flexible">Flexible Schedule</option>
+                                <option value="On Call">On Call/Emergency</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="providerAddress">Business Address <span class="required">*</span></label>
+                        <textarea id="providerAddress" placeholder="Full business address" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerCity">City <span class="required">*</span></label>
+                            <input type="text" id="providerCity" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerState">State <span class="required">*</span></label>
+                            <input type="text" id="providerState" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerPincode">Pincode <span class="required">*</span></label>
+                            <input type="text" id="providerPincode" pattern="[0-9]{6}" placeholder="123456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="providerGender">Gender</label>
+                            <select id="providerGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                                <option value="Prefer not to say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="providerLicense">License/Certification Number</label>
+                            <input type="text" id="providerLicense" placeholder="Professional license number (if applicable)">
+                        </div>
+                        <div class="form-group">
+                            <label for="providerInsurance">Insurance</label>
+                            <select id="providerInsurance">
+                                <option value="">Select Insurance Status</option>
+                                <option value="Insured">Fully Insured</option>
+                                <option value="Partially Insured">Partially Insured</option>
+                                <option value="Not Insured">Not Insured</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="providerServiceArea">Service Area (km radius from your location) <span class="required">*</span></label>
+                        <select id="providerServiceArea" required>
+                            <option value="">Select Service Radius</option>
+                            <option value="5">Within 5 km</option>
+                            <option value="10">Within 10 km</option>
+                            <option value="15">Within 15 km</option>
+                            <option value="25">Within 25 km</option>
+                            <option value="50">Within 50 km</option>
+                            <option value="100">Within 100 km</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" onclick="goBackToUserType()" class="btn btn-outline">Back</button>
+                        <button type="submit" class="btn btn-primary">Register as Provider</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Profile Display -->
+        <div id="profileDisplay" class="profile-display">
+            <div class="form-header">
+                <h2>Registration Successful!</h2>
+                <p>Your profile has been created. Here's your information:</p>
+            </div>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">JD</div>
+                    <h3 id="profileName">John Doe</h3>
+                    <p id="profileType">Service Seeker</p>
+                </div>
+                
+                <div class="profile-info" id="profileInfo">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                
+                <div class="form-actions">
+                    <button onclick="createNewProfile()" class="btn btn-outline">Register Another User</button>
+                    <button onclick="window.location.reload()" class="btn btn-primary">Go to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let users = [];
+        let serviceProviders = [];
+        let currentRegistration = null;
+
+        function selectUserType(type) {
+            document.getElementById('userTypeSelection').style.display = 'none';
+            document.getElementById('registrationForms').style.display = 'block';
+            
+            // Show appropriate form
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (type === 'seeker') {
+                document.getElementById('seekerForm').classList.add('active');
+            } else {
+                document.getElementById('providerForm').classList.add('active');
+            }
+        }
+
+        function goBackToUserType() {
+            document.getElementById('userTypeSelection').style.display = 'block';
+            document.getElementById('registrationForms').style.display = 'none';
+            document.getElementById('profileDisplay').style.display = 'none';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        function handleSeekerRegister(event) {
+            event.preventDefault();
+            
+            const neededServices = Array.from(document.querySelectorAll('input[name="neededServices"]:checked'))
+                                        .map(cb => cb.value);
+
+            const seekerData = {
+                userType: 'Service Seeker',
+                firstName: document.getElementById('seekerFirstName').value,
+                lastName: document.getElementById('seekerLastName').value,
+                email: document.getElementById('seekerEmail').value,
+                phone: document.getElementById('seekerPhone').value,
+                age: document.getElementById('seekerAge').value,
+                address: document.getElementById('seekerAddress').value,
+                city: document.getElementById('seekerCity').value,
+                state: document.getElementById('seekerState').value,
+                pincode: document.getElementById('seekerPincode').value,
+                gender: document.getElementById('seekerGender').value || 'Not Specified',
+                neededServices: neededServices
+            };
+
+            // Simple validation check for email uniqueness
+            if (users.find(u => u.email === seekerData.email)) {
+                showNotification('Error: Email already registered.', 'error');
+                return;
+            }
+
+            users.push(seekerData); // Store data
+            currentRegistration = seekerData;
+            
+            // Hide form and show profile
+            document.getElementById('registrationForms').style.display = 'none';
+            displayProfile(seekerData);
+            showNotification('Service Seeker Registered Successfully! 👋');
+            event.target.reset(); // Clear form fields
+        }
+
+        function handleProviderRegister(event) {
+            event.preventDefault();
+
+            const servicesProvided = Array.from(document.querySelectorAll('input[name="services"]:checked'))
+                                        .map(cb => cb.value);
+
+            if (servicesProvided.length === 0) {
+                showNotification('Error: Please select at least one service you provide.', 'error');
+                return;
+            }
+
+            const providerData = {
+                userType: 'Service Provider',
+                firstName: document.getElementById('providerFirstName').value,
+                lastName: document.getElementById('providerLastName').value,
+                email: document.getElementById('providerEmail').value,
+                phone: document.getElementById('providerPhone').value,
+                age: document.getElementById('providerAge').value,
+                businessName: document.getElementById('providerBusinessName').value,
+                experience: document.getElementById('providerExperience').value,
+                description: document.getElementById('providerDescription').value,
+                servicesProvided: servicesProvided,
+                hourlyRate: document.getElementById('providerRate').value,
+                availability: document.getElementById('providerAvailability').value,
+                businessAddress: document.getElementById('providerAddress').value,
+                city: document.getElementById('providerCity').value,
+                state: document.getElementById('providerState').value,
+                pincode: document.getElementById('providerPincode').value,
+                gender: document.getElementById('providerGender').value || 'Not Specified',
+                license: document.getElementById('providerLicense').value || 'N/A',
+                insurance: document.getElementById('providerInsurance').value || 'Not Specified',
+                serviceArea: document.getElementById('providerServiceArea').value
+            };
+
+            // Simple validation check for email uniqueness
+            if (serviceProviders.find(p => p.email === providerData.email)) {
+                showNotification('Error: Email already registered.', 'error');
+                return;
+            }
+            
+            serviceProviders.push(providerData); // Store data
+            currentRegistration = providerData;
+
+            // Hide form and show profile
+            document.getElementById('registrationForms').style.display = 'none';
+            displayProfile(providerData);
+            showNotification('Service Provider Profile Created! 🛠️');
+            event.target.reset(); // Clear form fields
+        }
+
+        function displayProfile(userData) {
+            document.getElementById('profileDisplay').style.display = 'block';
+            const avatar = document.getElementById('profileAvatar');
+            const name = document.getElementById('profileName');
+            const type = document.getElementById('profileType');
+            const infoContainer = document.getElementById('profileInfo');
+            
+            infoContainer.innerHTML = ''; // Clear previous content
+
+            // Set main profile info
+            const initials = (userData.firstName[0] + userData.lastName[0]).toUpperCase();
+            avatar.textContent = initials;
+            name.textContent = `${userData.firstName} ${userData.lastName}`;
+            type.textContent = userData.userType;
+
+            // Common Info Section
+            let commonInfoHtml = `
+                <div class="info-section">
+                    <h4>Contact & Location</h4>
+                    <div class="info-item"><strong>Email:</strong> ${userData.email}</div>
+                    <div class="info-item"><strong>Phone:</strong> ${userData.phone}</div>
+                    <div class="info-item"><strong>Location:</strong> ${userData.city}, ${userData.state} (${userData.pincode})</div>
+                </div>
+            `;
+            
+            // Type-Specific Info
+            let specificInfoHtml = '';
+
+            if (userData.userType === 'Service Seeker') {
+                const servicesTags = userData.neededServices.length > 0
+                    ? userData.neededServices.map(service => `<span class="service-tag">${service}</span>`).join('')
+                    : '<p>No specific service needs selected.</p>';
+                
+                specificInfoHtml = `
+                    <div class="info-section">
+                        <h4>Personal Details</h4>
+                        <div class="info-item"><strong>Age:</strong> ${userData.age}</div>
+                        <div class="info-item"><strong>Gender:</strong> ${userData.gender}</div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Potential Service Needs</h4>
+                        <div class="services-tags">${servicesTags}</div>
+                    </div>
+                `;
+            } else { // Service Provider
+                const servicesTags = userData.servicesProvided.map(service => `<span class="service-tag">${service}</span>`).join('');
+                
+                specificInfoHtml = `
+                    <div class="info-section">
+                        <h4>Business & Experience</h4>
+                        <div class="info-item"><strong>Business Name:</strong> ${userData.businessName}</div>
+                        <div class="info-item"><strong>Experience:</strong> ${userData.experience} Years</div>
+                        <div class="info-item"><strong>Hourly Rate:</strong> ₹${userData.hourlyRate}</div>
+                        <div class="info-item"><strong>Availability:</strong> ${userData.availability}</div>
+                    </div>
+                    <div class="info-section">
+                        <h4>Professional Details</h4>
+                        <div class="info-item"><strong>License:</strong> ${userData.license}</div>
+                        <div class="info-item"><strong>Insurance:</strong> ${userData.insurance}</div>
+                        <div class="info-item"><strong>Service Area:</strong> ${userData.serviceArea} km radius</div>
+                    </div>
+                    <div class="info-section full-width">
+                        <h4>Services Provided</h4>
+                        <div class="services-tags">${servicesTags}</div>
+                    </div>
+                `;
+            }
+            
+            infoContainer.innerHTML = commonInfoHtml + specificInfoHtml;
+        }
+
+        function createNewProfile() {
+            // This function is essentially the same as going back to the user type selection
+            goBackToUserType();
+        }
+    </script>
+</body>
+</html>
